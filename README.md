@@ -4,14 +4,13 @@ The `cashucard` reader works with Cashu Card firmware 3.0 and 3.1. A merchant ap
 
 ## Install
 
-Install both versioned packages from the Cashu Card release in your React Native application. A reader that provides its own transport only needs the first package.
+Install the reader, its matching NFC adapter, and the supported native transport dependency in your React Native application. A reader that provides its own transport only needs `cashucard`.
 
 ```sh
-npm install \
-  https://github.com/cashucard/cashu-card-typescript/releases/download/v0.4.0/cashucard-0.4.0.tgz \
-  https://github.com/cashucard/cashu-card-typescript/releases/download/v0.4.0/cashucard-react-native-0.4.0.tgz \
-  react-native-nfc-manager@3.17.5
+npm install --save-exact cashucard@0.4.0 cashucard-react-native@0.4.0 react-native-nfc-manager@3.17.5
 ```
+
+The [reader on npm](https://www.npmjs.com/package/cashucard) and the [NFC adapter on npm](https://www.npmjs.com/package/cashucard-react-native) have the same package bytes as the archives in the [GitHub release](https://github.com/cashucard/cashu-card-typescript/releases/tag/v0.4.0).
 
 Keep the app lockfile. POS resolves `@noble/curves`, `@noble/hashes`, `@scure/base` and `@scure/bip32` at 2.4.0. In a React Native app, load secure randomness, text encoding and URL support before importing the reader. The [POS entry point](https://github.com/cashucard/cashu-card-pos/blob/main/index.js) shows the complete order. [NFC phone setup](./react-native/README.md)
 
