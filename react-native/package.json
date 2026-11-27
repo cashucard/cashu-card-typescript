@@ -1,0 +1,45 @@
+{
+  "name": "cashucard-react-native",
+  "version": "0.4.0",
+  "description": "The NFC transport for cashucard on React Native (react-native-nfc-manager), and an Expo config plugin for the iOS entitlement, the AID list and the Android permission.",
+  "license": "MIT",
+  "homepage": "https://github.com/cashucard/cashu-card-typescript/tree/main/react-native",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cashucard/cashu-card-typescript.git",
+    "directory": "react-native"
+  },
+  "bugs": {
+    "url": "https://github.com/cashucard/cashu-card-typescript/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "app.plugin.cjs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "cashucard": "0.4.0",
+    "react-native-nfc-manager": "3.17.5"
+  },
+  "devDependencies": {
+    "@expo/config-plugins": "58.0.8",
+    "cashucard": "file:..",
+    "react-native-nfc-manager": "3.17.5",
+    "typescript": "6.0.3"
+  },
+  "contributors": [
+    "getfoxy",
+    "Island Bitcoin"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
